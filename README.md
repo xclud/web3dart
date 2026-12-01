@@ -91,6 +91,23 @@ or, if you just want to test things out, use a private testnet with
 [truffle](https://www.trufflesuite.com/) and [ganache](https://www.trufflesuite.com/ganache). All these options will give you
 an RPC endpoint to which the library can connect.
 
+The `EthereumAddress` type used by methods such as `Web3Client.getBalance()`
+is provided by the [`wallet`](https://pub.dev/packages/wallet) package.
+If you need to reference `EthereumAddress` directly in your application,
+add `wallet` as a dependency in your application's `pubspec.yaml`:
+
+```yaml
+dependencies:
+  web3dart: ^3.0.0
+  wallet: ^0.0.18
+```
+
+Then import it:
+
+```dart
+import 'package:wallet/wallet.dart';
+```
+
 ```dart
 import 'package:http/http.dart'; //You can also import the browser version
 import 'package:web3dart/web3dart.dart';
@@ -115,6 +132,7 @@ transactions:
 
 ```dart
 import 'package:web3dart/web3dart.dart';
+import 'package:wallet/wallet.dart';
 
 /// [...], you need to specify the url and your client, see example above
 var ethClient = Web3Client(apiUrl, httpClient);
